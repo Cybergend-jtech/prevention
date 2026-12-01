@@ -117,7 +117,7 @@
       border-left: 4px solid var(--accent-cyan);
       padding: 14px 16px;
       border-radius: 6px;
-      margin: 18px 0 22px;
+      margin: 18px 0 18px;
       font-size: 0.93rem;
       color: #e2e8f0;
     }
@@ -126,6 +126,31 @@
       margin-left: 18px;
       margin-top: 6px;
       line-height: 1.55;
+    }
+
+    /* Champ Nom de l'équipe sur l'écran d'introduction */
+    .team-input-box {
+      margin: 14px 0 18px;
+    }
+    .team-input-box label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .team-input-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.96rem;
+      outline: none;
+    }
+    .team-input-box input:focus {
+      border-color: var(--accent-cyan);
     }
 
     .btn-row {
@@ -293,7 +318,7 @@
     }
 
     /* =====================================================================
-       4. ZONES CLIQUABLES (HOTSPOTS) SUR LES SCÈNES ET LES VISUELS INTERACTIFS
+       4. ZONES CLIQUABLES (HOTSPOTS) — SANS CADRE AU SURVOL PC (CURSEUR MAIN CONSERVÉ)
        ===================================================================== */
     .hotspot {
       position: absolute;
@@ -301,16 +326,7 @@
       border: 2px solid transparent;
       border-radius: 6px;
       background: transparent;
-      transition: background 0.18s ease, border-color 0.18s ease;
       z-index: 10;
-    }
-
-    /* Effet visuel discret au survol sur PC (n'alourdit pas l'image au repos) */
-    @media (hover: hover) {
-      .hotspot:hover {
-        background: rgba(6, 182, 212, 0.16);
-        border-color: rgba(6, 182, 212, 0.7);
-      }
     }
 
     /* État visuel appliqué sur un document déjà dérobé dans le coffre ou la mallette */
@@ -354,7 +370,7 @@
       white-space: nowrap;
     }
 
-    /* Cadres à ratio verrouillé pour les visuels cliquables (Coffre, Mallette, PC, Téléphone) */
+    /* Cadres à ratio verrouillé pour les visuels cliquables (Coffre, Mallette) */
     .visual-stage-43 {
       position: relative;
       width: min(100%, 580px);
@@ -405,8 +421,47 @@
       pointer-events: none;
     }
 
+    /* Voyant discret des caméras dans la salle sécurisée R&D (en haut à droite) */
+    .rd-cam-indicator {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 20;
+      background: rgba(10, 15, 28, 0.82);
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fca5a5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .rd-cam-indicator.cam-off {
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+    .cam-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: blinkRec 1s infinite;
+    }
+    .rd-cam-indicator.cam-off .cam-dot {
+      background: #10b981;
+      animation: none;
+    }
+    @keyframes blinkRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
     /* =====================================================================
-       5. NOTIFICATIONS (COMPLICE / MESSAGES RAPIDES)
+       5. NOTIFICATIONS (COMPLICE / MESSAGES RAPIDES) & RAPPEL ORIENTATION TABLETTE
        ===================================================================== */
     #toast-container {
       position: fixed;
@@ -438,6 +493,33 @@
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bandeau d'invitation au mode paysage (uniquement sur écrans tactiles en portrait) */
+    #orientation-banner {
+      display: none;
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 460px);
+      z-index: 600;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 10px;
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (orientation: portrait) and (pointer: coarse) {
+      #orientation-banner:not(.dismissed) {
+        display: flex;
+      }
     }
 
     /* =====================================================================
@@ -897,7 +979,6 @@
       background: linear-gradient(135deg, #0b2545 0%, #134074 50%, #1d3557 100%);
     }
 
-    /* Mode affichage plein cadre 16:9 pour le bureau Windows visuel cliquable */
     .win-desktop-area.desktop-visual-mode {
       padding: 0;
       background: #020617;
@@ -920,6 +1001,31 @@
       object-fit: cover;
       display: block;
       pointer-events: none;
+    }
+
+    /* Icône virtuelle Windows intégrée sur le bureau PC (Caméras R&D, sous Solitaire) */
+    .pc-virtual-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 4px;
+      padding-top: 2px;
+      text-align: center;
+    }
+    .pc-virtual-icon svg {
+      width: 58%;
+      height: auto;
+      max-height: 62%;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+    }
+    .pc-virtual-icon-label {
+      font-size: clamp(9px, 1.05vw, 12px);
+      font-weight: 500;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+      line-height: 1.15;
+      white-space: nowrap;
     }
 
     /* Bandeau Ransomware posé sur la partie libre à droite du bureau Windows (à 8/8 éléments) */
@@ -979,6 +1085,48 @@
       justify-content: space-between;
       font-size: 0.84rem;
       flex-shrink: 0;
+    }
+
+    /* Panneau de contrôle Vidéosurveillance R&D sur le PC */
+    .cam-monitor-box {
+      max-width: 520px;
+      margin: 8px auto;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+    }
+    .cam-feed-preview {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #334155;
+      margin: 12px 0 16px;
+      background: #000000;
+    }
+    .cam-feed-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(70%) contrast(1.15);
+    }
+    .cam-feed-preview.feed-off img {
+      opacity: 0.15;
+      filter: grayscale(100%) blur(3px);
+    }
+    .cam-feed-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Courier New", monospace;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #6ee7b7;
+      background: rgba(2, 6, 23, 0.55);
     }
 
     /* Mini-calculatrice fonctionnelle (application leurre sur le PC) */
@@ -1170,7 +1318,6 @@
       flex-direction: column;
     }
 
-    /* Mode affichage plein cadre 9:16 pour l'écran d'accueil visuel du smartphone */
     .phone-screen.phone-home-visual-mode {
       padding: 0;
       overflow: hidden;
@@ -1179,7 +1326,6 @@
       background: #020617;
     }
 
-    /* Cadre 9:16 exact de l'écran d'accueil smartphone : aligne les 9 icônes cliquables */
     .phone-home-stage {
       position: relative;
       width: min(100%, calc((min(710px, 92vh) - 106px) * 9 / 16));
@@ -1262,7 +1408,7 @@
     }
 
     /* =====================================================================
-       11. ANIMATION FINALE RANSOMWARE & ÉCRAN DE DÉBRIEFING
+       11. ANIMATION FINALE RANSOMWARE & ÉCRAN DE DÉBRIEFING / FICHE DE SCORE
        ===================================================================== */
     #screen-ransomware {
       background: #020617;
@@ -1337,11 +1483,39 @@
       box-shadow: 0 0 50px rgba(6, 182, 212, 0.2);
     }
 
+    /* En-tête fiche de score (Nom de l'équipe + Score global + Rang) */
+    .score-banner {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 16px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .score-team-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .score-rank-pill {
+      background: #0f172a;
+      border: 1px solid var(--accent-cyan);
+      color: #fde047;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
     .debrief-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
-      margin: 18px 0 22px;
+      margin: 14px 0 18px;
     }
     .stat-box {
       background: #0f172a;
@@ -1351,7 +1525,7 @@
       text-align: center;
     }
     .stat-value {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--accent-cyan);
       font-family: "Courier New", Courier, monospace;
@@ -1364,10 +1538,10 @@
 
     .phishing-verdict {
       border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 22px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
       line-height: 1.55;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
     .phishing-verdict.verdict-ok {
       background: rgba(16, 185, 129, 0.14);
@@ -1413,12 +1587,63 @@
       .debrief-container { padding: 18px 16px; }
       .win-ransomware-banner { width: 72%; padding: 10px 12px; }
     }
+
+    /* =====================================================================
+       12. MISE EN PAGE DÉDIÉE À L'IMPRESSION DE LA FICHE DE SCORE (A4)
+       ===================================================================== */
+    @media print {
+      html, body {
+        overflow: visible !important;
+        height: auto !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #game-container, #screen-intro, #screen-gameover, #screen-ransomware,
+      #notepad-drawer, #modal-backdrop, #toast-container, #orientation-banner,
+      .no-print {
+        display: none !important;
+      }
+      #screen-debrief {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .debrief-container {
+        max-width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .debrief-container h1, .debrief-container h2, .score-team-name {
+        color: #0f172a !important;
+      }
+      .debrief-container p {
+        color: #334155 !important;
+      }
+      .briefing-badge, .score-banner, .score-rank-pill, .stat-box, .phishing-verdict, .flaw-card {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+        break-inside: avoid;
+      }
+      .stat-value, .flaw-title, .flaw-fix, .stat-label {
+        color: #0f172a !important;
+      }
+      .flaws-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- ===================================================================
-       ÉCRAN D'INTRODUCTION (BRIEFING DE MISSION)
+       ÉCRAN D'INTRODUCTION (BRIEFING DE MISSION + NOM D'ÉQUIPE)
        =================================================================== -->
   <div id="screen-intro" class="fullscreen-overlay">
     <div class="briefing-card">
@@ -1440,6 +1665,13 @@
           <li>Une fois les 8 éléments en main, retourner sur son ordinateur pour <strong>injecter le ransomware</strong> avant de fuir.</li>
         </ul>
       </div>
+
+      <!-- Saisie facultative du nom de l'équipe pour la fiche de score finale -->
+      <div class="team-input-box">
+        <label for="team-name-input">👥 Nom de l'équipe (affiché sur la fiche de score finale — facultatif) :</label>
+        <input type="text" id="team-name-input" maxlength="40" placeholder="Ex : Équipe Cyber 01">
+      </div>
+
       <div class="btn-row">
         <button id="btn-start-new" class="btn btn-primary">▶ Lancer la mission (30:00)</button>
         <button id="btn-resume-save" class="btn btn-success hidden">↻ Reprendre la partie en cours</button>
@@ -1503,12 +1735,12 @@
   </div>
 
   <!-- ===================================================================
-       ÉCRAN DE DÉBRIEFING PÉDAGOGIQUE FINAL
+       ÉCRAN DE DÉBRIEFING PÉDAGOGIQUE & FICHE DE SCORE IMPRIMABLE
        =================================================================== -->
   <div id="screen-debrief" class="fullscreen-overlay scrollable-top hidden">
     <div class="debrief-container">
       <div class="briefing-badge" style="color:#6ee7b7; border-color:var(--accent-green); background:rgba(16,185,129,0.16);">
-        MISSION ACCOMPLIE — DÉBRIEFING CYBERSÉCURITÉ
+        MISSION ACCOMPLIE — FICHE DE SCORE &amp; DÉBRIEFING CYBER
       </div>
       <h1 style="font-size:clamp(1.45rem, 3vw, 2rem); color:#ffffff; margin-bottom:6px;">
         Bilan de l'infiltration chez Imaginium
@@ -1518,15 +1750,26 @@
         fréquemment rencontrée en entreprise.
       </p>
 
-      <div id="debrief-stats" class="debrief-stats"></div>
-      <div id="debrief-phishing"></div>
+      <!-- En-tête de la fiche de score : Nom d'équipe + Score + Rang -->
+      <div id="debrief-score-banner" class="score-banner"></div>
 
-      <h2 style="font-size:1.12rem; color:#ffffff; margin-top:6px;">
+      <!-- Statistiques détaillées -->
+      <div id="debrief-stats" class="debrief-stats"></div>
+
+      <!-- Verdicts des 2 pièges cyber (Phishing + Caméras salle R&D) -->
+      <div id="debrief-phishing"></div>
+      <div id="debrief-cameras"></div>
+
+      <!-- Grille pédagogique des 8 failles de sécurité -->
+      <h2 style="font-size:1.12rem; color:#ffffff; margin-top:10px;">
         🛡️ Les 8 failles exploitées chez Jacques Durant &amp; les bons réflexes
       </h2>
       <div id="debrief-flaws" class="flaws-grid"></div>
 
-      <div class="btn-row" style="margin-top:24px;">
+      <!-- Boutons d'action (masqués lors de l'impression grâce à la classe no-print) -->
+      <div class="btn-row no-print" style="margin-top:24px;">
+        <button id="btn-print-debrief" class="btn btn-success">🖨️ Imprimer / Enregistrer en PDF</button>
+        <button id="btn-export-debrief" class="btn btn-secondary">💾 Exporter le bilan (.txt)</button>
         <button id="btn-replay-debrief" class="btn btn-primary">↻ Lancer une nouvelle partie</button>
       </div>
     </div>
@@ -1552,6 +1795,8 @@
         <button id="btn-notepad" class="hud-btn" title="Ouvrir le bloc-notes">
           📝 <span class="hud-label">Bloc-notes</span>
         </button>
+        <!-- Bouton Plein écran (PC et tablettes Android) -->
+        <button id="btn-fullscreen" class="hud-btn" title="Activer / quitter le mode plein écran">⛶</button>
         <button id="btn-sound" class="hud-btn" title="Activer / couper les effets sonores">🔊</button>
         <button id="btn-reset" class="hud-btn" title="Recommencer la partie">↻</button>
       </div>
@@ -1599,6 +1844,11 @@
         <div id="scene-rd" class="scene hidden">
           <img id="img-scene-rd" class="scene-bg" alt="Salle sécurisée R&D">
           <div class="scene-location-tag">🔒 Salle sécurisée R&D — Zone Prototype</div>
+          <!-- Voyant discret des caméras R&D (REC actif ou CAM OFF) -->
+          <div id="rd-cam-status" class="rd-cam-indicator">
+            <span class="cam-dot"></span>
+            <span id="rd-cam-status-text">CAM REC</span>
+          </div>
 
           <div class="hotspot" data-action="prototype" data-label="Prototype AETHER-01"
                style="left: 41%; top: 45%; width: 18%; height: 34%;"></div>
@@ -1610,6 +1860,12 @@
 
       </div>
     </main>
+  </div>
+
+  <!-- Rappel non bloquant d'orientation paysage pour tablettes/téléphones -->
+  <div id="orientation-banner" role="status">
+    <span>📱 Tournez votre tablette en <strong>mode paysage</strong> pour un meilleur confort de jeu.</span>
+    <button id="btn-dismiss-orientation" class="modal-close" style="width:28px; height:28px; font-size:0.95rem;" aria-label="Fermer ce rappel">✕</button>
   </div>
 
   <!-- Conteneur des notifications -->
@@ -1649,14 +1905,14 @@
   </div>
 
   <!-- ===================================================================
-       LOGIQUE JAVASCRIPT DU JEU — VERSION FINALE AVEC VISUELS INTERACTIFS
+       LOGIQUE JAVASCRIPT DU JEU — VERSION FINALE COMPLÈTE
        =================================================================== -->
   <script>
     /* ===================================================================
        1. CONFIGURATION & RESSOURCES CENTRALISÉES (12 VISUELS)
        =================================================================== */
 
-    // Passer à "true" temporairement pour visualiser toutes les zones cliquables (bureau, PC, téléphone, coffre, mallette)
+    // Passer à "true" temporairement pour visualiser les zones cliquables en pointillés
     const DEBUG_HOTSPOTS = false;
 
     const STORAGE_KEY = "escape_imaginium_aether_v1";
@@ -1774,6 +2030,7 @@
         started: false,
         finished: false,
         victory: false,
+        teamName: "",                 // Nom d'équipe saisi sur l'écran d'accueil
         timeLeft: TOTAL_TIME_SECONDS,
         currentScene: "office",
         loot: [],
@@ -1783,6 +2040,8 @@
         hintStepTracker: {},
 
         rdDoorUnlocked: false,
+        rdCamerasDisabled: false,     // Passe à true quand le joueur coupe les caméras sur le PC
+        rdCaughtOnCamera: false,      // Passe à true si le joueur entre en salle R&D caméras actives
         pcUnlocked: false,
         pcAttempts: 0,
         zipUnlocked: false,
@@ -1804,14 +2063,13 @@
     let safeInputBuffer = "";
     let briefcaseDials = [0, 0, 0, 0];
 
-    // Variables d'état temporaires du PC et du Smartphone
-    let pcActiveApp = "desktop";       // desktop | recycle | zip | vacation | courses | mail | browser | calc | clock | solitaire
+    let pcActiveApp = "desktop";      // desktop | recycle | zip | vacation | courses | mail | browser | calc | clock | solitaire | cameras
     let pcBrowserTab = "facebook";
     let pcPhishingTabOpen = false;
     let pcSelectedMailId = null;
-    let pcCalcExpression = "0";        // Affichage de la mini-calculatrice PC
+    let pcCalcExpression = "0";
     let phonePinBuffer = "";
-    let phoneActiveApp = "home";       // home | sms | mail | decoy_*
+    let phoneActiveApp = "home";
     let phoneSelectedSmsId = null;
     let phoneSelectedMailId = null;
 
@@ -1834,7 +2092,7 @@
     }
 
     /* ===================================================================
-       4. FONCTIONS D'INTERFACE (HUD, CHRONO, TOASTS, BLOC-NOTES, MODALES)
+       4. FONCTIONS D'INTERFACE (HUD, CHRONO, PLEIN ÉCRAN, TOASTS, MODALES)
        =================================================================== */
     function formatTime(seconds) {
       const m = Math.floor(seconds / 60);
@@ -1855,6 +2113,49 @@
 
       document.getElementById("hud-loot-count").textContent = `${state.loot.length} / ${LOOT_CATALOG.length}`;
       document.getElementById("hud-hint-count").textContent = state.hintsUsed;
+    }
+
+    // Met à jour le voyant caméra affiché en haut à droite de la salle sécurisée R&D
+    function updateRdCameraVisual() {
+      const box = document.getElementById("rd-cam-status");
+      const txt = document.getElementById("rd-cam-status-text");
+      if (!box || !txt) return;
+      if (state.rdCamerasDisabled) {
+        box.classList.add("cam-off");
+        txt.textContent = "CAM OFF";
+      } else {
+        box.classList.remove("cam-off");
+        txt.textContent = "CAM REC";
+      }
+    }
+
+    // Active ou quitte le mode plein écran (PC et tablettes Android)
+    function toggleFullscreen() {
+      AudioEngine.playClick();
+      const docEl = document.documentElement;
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+
+      if (!isFs) {
+        const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+        if (req) {
+          Promise.resolve(req.call(docEl)).catch(() => {
+            showToast("ℹ️ Le plein écran n'est pas autorisé sur ce navigateur.", "info", 3200);
+          });
+        } else {
+          showToast("ℹ️ Mode plein écran non pris en charge sur cet appareil (ajoutez la page à l'écran d'accueil sur iOS).", "info", 4200);
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document);
+      }
+    }
+
+    function syncFullscreenButton() {
+      const btn = document.getElementById("btn-fullscreen");
+      if (!btn) return;
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      btn.classList.toggle("active", isFs);
+      btn.title = isFs ? "Quitter le mode plein écran" : "Activer le mode plein écran";
     }
 
     function startTimer() {
@@ -1913,6 +2214,14 @@
       state.currentScene = sceneName;
       document.getElementById("scene-office").classList.toggle("hidden", sceneName !== "office");
       document.getElementById("scene-rd").classList.toggle("hidden", sceneName !== "rd");
+
+      // Piège discret : si le joueur entre dans la salle R&D alors que les caméras tournent encore
+      if (sceneName === "rd") {
+        updateRdCameraVisual();
+        if (!state.rdCamerasDisabled && !state.rdCaughtOnCamera) {
+          state.rdCaughtOnCamera = true;
+        }
+      }
       saveGame();
     }
 
@@ -2268,7 +2577,6 @@
       }
     }
 
-    // Affiche l'image intérieure du coffre-fort ouvert avec zones cliquables sur les 2 documents
     function renderSafeContents() {
       const hasBrevet = state.loot.includes("brevet");
       const hasContrat = state.loot.includes("contrat");
@@ -2278,7 +2586,6 @@
         <div class="visual-stage-43">
           <img src="${ASSETS.safeOpen}" alt="Intérieur du coffre-fort ouvert">
 
-          <!-- Zone cliquable gauche : Brevet FR-2026-AETHER (Objet 5) -->
           <div class="hotspot ${hasBrevet ? "hotspot-stolen" : ""}"
                data-label="Brevet FR-2026-AETHER"
                style="left: 33%; top: 26%; width: 23.5%; height: 47%;"
@@ -2287,7 +2594,6 @@
             ${hasBrevet ? `<span class="stolen-stamp">✓ VOLÉ</span>` : ""}
           </div>
 
-          <!-- Zone cliquable droite : Contrat confidentiel (Objet 6) -->
           <div class="hotspot ${hasContrat ? "hotspot-stolen" : ""}"
                data-label="Contrat confidentiel"
                style="left: 57%; top: 27%; width: 24.5%; height: 46%;"
@@ -2374,7 +2680,6 @@
       }
     }
 
-    // Affiche l'image intérieure de la mallette ouverte avec zone cliquable sur le dossier TOP SECRET
     function renderBriefcaseContents() {
       const taken = state.loot.includes("codes_sources");
 
@@ -2382,7 +2687,6 @@
         <div class="visual-stage-43">
           <img src="${ASSETS.briefcaseOpen}" alt="Intérieur de la mallette ouverte">
 
-          <!-- Zone cliquable centrale : Dossier Codes sources & Clés maîtresses (Objet 7) -->
           <div class="hotspot ${taken ? "hotspot-stolen" : ""}"
                data-label="Dossier Codes sources"
                style="left: 24%; top: 34%; width: 59%; height: 59%;"
@@ -2528,6 +2832,17 @@
       renderPcDesktop();
     }
 
+    // Coupe la vidéosurveillance de la salle sécurisée R&D depuis le PC
+    function disableRdCameras() {
+      if (state.rdCamerasDisabled) return;
+      state.rdCamerasDisabled = true;
+      AudioEngine.playSuccess();
+      updateRdCameraVisual();
+      saveGame();
+      showToast("📹 Caméras de la salle sécurisée R&D désactivées !", "success", 3800);
+      renderPcDesktop();
+    }
+
     function inspectRecycleFile(fileKey) {
       AudioEngine.playClick();
       if (fileKey === "logo") {
@@ -2537,14 +2852,12 @@
       }
     }
 
-    // Logique de la mini-calculatrice Windows (application leurre)
     function pcCalcPress(val) {
       AudioEngine.playClick();
       if (val === "C") {
         pcCalcExpression = "0";
       } else if (val === "=") {
         try {
-          // Évalue uniquement chiffres et opérateurs simples (+ - * / .)
           if (/^[0-9+\-*/.() ]+$/.test(pcCalcExpression)) {
             const res = Function('"use strict";return (' + pcCalcExpression + ')')();
             pcCalcExpression = Number.isFinite(res) ? String(Math.round(res * 10000) / 10000) : "Erreur";
@@ -2569,7 +2882,7 @@
       let innerContent = "";
 
       if (isDesktopVisual) {
-        // --- BUREAU WINDOWS VISUEL (16:9) AVEC ZONES CLIQUABLES SUR LES 9 ICÔNES ---
+        // --- BUREAU WINDOWS VISUEL (16:9) + ICÔNE VIRTUELLE CAMÉRAS R&D ---
         innerContent = `
           <div class="pc-desktop-stage">
             <img src="${ASSETS.pcDesktop}" alt="Bureau Windows de Jacques Durant">
@@ -2586,7 +2899,7 @@
             <div class="hotspot" data-label="Vacances 2025" onclick="openPcApp('vacation')"
                  style="left: 0.5%; top: 59.8%; width: 8.2%; height: 11.5%;" title="Ouvrir Vacances 2025"></div>
 
-            <!-- Colonne 2 : Liste_courses.txt + 3 applications leurres (Calculatrice, Horloge, Solitaire) -->
+            <!-- Colonne 2 : Liste_courses.txt, Calculatrice, Horloge, Solitaire + Caméras R&D -->
             <div class="hotspot" data-label="Liste_courses.txt" onclick="openPcApp('courses')"
                  style="left: 9.5%; top: 0.8%; width: 8.4%; height: 11.5%;" title="Ouvrir Liste_courses.txt"></div>
             <div class="hotspot" data-label="Calculatrice" onclick="openPcApp('calc')"
@@ -2595,6 +2908,19 @@
                  style="left: 10.4%; top: 30.0%; width: 6.4%; height: 11.5%;" title="Ouvrir l'Horloge"></div>
             <div class="hotspot" data-label="Solitaire" onclick="openPcApp('solitaire')"
                  style="left: 10.4%; top: 44.8%; width: 6.4%; height: 11.5%;" title="Ouvrir le Solitaire"></div>
+
+            <!-- Nouvelle icône Windows intégrée : Vidéosurveillance Caméras R&D -->
+            <div class="hotspot pc-virtual-icon" data-label="Caméras R&D" onclick="openPcApp('cameras')"
+                 style="left: 9.7%; top: 59.5%; width: 7.8%; height: 12.2%;" title="Ouvrir Caméras R&D">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="6" y="10" width="52" height="44" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+                <circle cx="32" cy="32" r="6" fill="#0284c7"/>
+                <circle cx="29" cy="29" r="2" fill="#bae6fd"/>
+                <circle cx="48" cy="19" r="4" fill="${state.rdCamerasDisabled ? "#10b981" : "#ef4444"}"/>
+              </svg>
+              <span class="pc-virtual-icon-label">Caméras R&amp;D</span>
+            </div>
 
             <!-- Bandeau final Ransomware affiché sur la droite du bureau dès 8 / 8 éléments volés -->
             ${allLootCollected ? `
@@ -2610,6 +2936,34 @@
             ` : ""}
           </div>
         `;
+      } else if (pcActiveApp === "cameras") {
+        // --- APPLICATION PC : CONTRÔLE VIDÉOSURVEILLANCE SALLE R&D ---
+        const isOff = state.rdCamerasDisabled;
+        innerContent = renderWinWindow("📹 Vidéosurveillance — Salle sécurisée R&D", `
+          <div class="cam-monitor-box">
+            <div style="font-size:0.92rem; color:${isOff ? "#6ee7b7" : "#fca5a5"}; font-weight:700;">
+              ${isOff
+                ? "🟢 ÉTAT : CAMÉRAS DÉSACTIVÉES (Flux vidéo coupé)"
+                : "🔴 ÉTAT : ENREGISTREMENT CONTINU ACTIF (CAM-RD-01 & CAM-RD-02)"}
+            </div>
+            <div class="cam-feed-preview ${isOff ? "feed-off" : ""}">
+              <img src="${ASSETS.rdRoom}" alt="Flux caméra salle R&D">
+              ${isOff ? `<div class="cam-feed-overlay">SIGNAL COUPÉ — HORS LIGNE</div>` : ""}
+            </div>
+            ${isOff ? `
+              <p style="font-size:0.88rem; color:#cbd5e1;">
+                Les deux caméras au plafond de la salle sécurisée R&amp;D n'enregistrent plus.
+              </p>
+            ` : `
+              <p style="font-size:0.88rem; color:#cbd5e1; margin-bottom:14px;">
+                La salle sécurisée R&amp;D est actuellement filmée en direct. Toute intrusion y est enregistrée.
+              </p>
+              <button class="btn btn-danger" onclick="disableRdCameras()">
+                🔌 Désactiver les caméras de la salle R&amp;D
+              </button>
+            `}
+          </div>
+        `);
       } else if (pcActiveApp === "recycle") {
         const hasBudget = state.loot.includes("budget");
         innerContent = renderWinWindow("🗑️ Corbeille", `
@@ -2695,7 +3049,6 @@
           <button class="btn btn-secondary btn-sm" onclick="addNote('PC Liste_courses.txt : courses diverses + resto Charlotte')">📝 Noter</button>
         `);
       } else if (pcActiveApp === "calc") {
-        // --- APPLICATION LEURRE PC : CALCULATRICE ---
         innerContent = renderWinWindow("🧮 Calculatrice Windows", `
           <div class="mini-calc">
             <div id="pc-calc-screen" class="mini-calc-screen">${pcCalcExpression}</div>
@@ -2711,7 +3064,6 @@
           </p>
         `);
       } else if (pcActiveApp === "clock") {
-        // --- APPLICATION LEURRE PC : HORLOGE ---
         innerContent = renderWinWindow("🕒 Horloge Windows", `
           <div style="text-align:center; padding:26px 12px;">
             <div style="font-size:3rem; font-family:'Courier New', monospace; font-weight:800; color:var(--accent-cyan);">14:22</div>
@@ -2722,7 +3074,6 @@
           </div>
         `);
       } else if (pcActiveApp === "solitaire") {
-        // --- APPLICATION LEURRE PC : SOLITAIRE ---
         innerContent = renderWinWindow("🃏 Solitaire — Partie en pause", `
           <div style="text-align:center; padding:20px 12px;">
             <div style="font-size:2.6rem; letter-spacing:10px; margin-bottom:14px;">♠️ ♥️ ♣️ ♦️</div>
@@ -2743,15 +3094,15 @@
         <div class="win-desktop-wrap">
           <div class="win-desktop-area ${isDesktopVisual ? "desktop-visual-mode" : ""}">${innerContent}</div>
           <!-- Barre des tâches Windows : raccourci Bureau uniquement à gauche -->
-          		 <div class="win-taskbar">
-           			<div style="display:flex; gap:8px; align-items:center;">
-              				<button class="btn btn-secondary btn-sm" onclick="openPcApp('desktop')">⊞ Bureau</button>
-           			 </div>
-            			<div style="display:flex; gap:10px; align-items:center;">
-          			    <span style="color:var(--text-muted);">jdurant@imaginium.fr</span>
-             			  <button class="btn btn-danger btn-sm" onclick="closeModal()">Quitter le PC</button>
-         			 </div>
-        		  </div>
+          <div class="win-taskbar">
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button class="btn btn-secondary btn-sm" onclick="openPcApp('desktop')">⊞ Bureau</button>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span style="color:var(--text-muted);">jdurant@imaginium.fr</span>
+              <button class="btn btn-danger btn-sm" onclick="closeModal()">Quitter le PC</button>
+            </div>
+          </div>
         </div>
       `, "pc");
 
@@ -3083,7 +3434,6 @@
       }
     ];
 
-    // Contenus des 7 applications leurres présentes sur l'écran d'accueil du smartphone
     const PHONE_DECOY_APPS = {
       decoy_camera:   { title: "📷 Appareil photo", text: "L'objectif est posé à plat sur le bureau en bois. L'écran reste noir." },
       decoy_weather:  { title: "🌤️ Météo",          text: "21 °C — Ciel dégagé avec quelques éclaircies. Vent faible 12 km/h. Rien d'utile pour l'infiltration." },
@@ -3213,12 +3563,10 @@
       let bodyHtml = "";
 
       if (isHomeVisual) {
-        // --- ÉCRAN D'ACCUEIL SMARTPHONE VISUEL (9:16) AVEC 9 ZONES CLIQUABLES ---
         bodyHtml = `
           <div class="phone-home-stage">
             <img src="${ASSETS.phoneHome}" alt="Écran d'accueil du smartphone de Jacques Durant">
 
-            <!-- Ligne 1 : Messages, E-mails, Appareil photo -->
             <div class="hotspot" data-label="Messages" onclick="openPhoneApp('sms')"
                  style="left: 6%; top: 26.5%; width: 27%; height: 17.5%;" title="Ouvrir Messages"></div>
             <div class="hotspot" data-label="E-mails" onclick="openPhoneApp('mail')"
@@ -3226,7 +3574,6 @@
             <div class="hotspot" data-label="Appareil photo" onclick="openPhoneApp('decoy_camera')"
                  style="left: 66.5%; top: 26.5%; width: 29%; height: 17.5%;" title="Ouvrir Appareil photo"></div>
 
-            <!-- Ligne 2 : Météo, Horloge, Calculatrice -->
             <div class="hotspot" data-label="Météo" onclick="openPhoneApp('decoy_weather')"
                  style="left: 6%; top: 46.5%; width: 27%; height: 17.5%;" title="Ouvrir Météo"></div>
             <div class="hotspot" data-label="Horloge" onclick="openPhoneApp('decoy_clock')"
@@ -3234,7 +3581,6 @@
             <div class="hotspot" data-label="Calculatrice" onclick="openPhoneApp('decoy_calc')"
                  style="left: 66.5%; top: 46.5%; width: 29%; height: 17.5%;" title="Ouvrir Calculatrice"></div>
 
-            <!-- Ligne 3 : Galerie, Musique, Paramètres -->
             <div class="hotspot" data-label="Galerie" onclick="openPhoneApp('decoy_gallery')"
                  style="left: 6%; top: 66.5%; width: 27%; height: 17.5%;" title="Ouvrir Galerie"></div>
             <div class="hotspot" data-label="Musique" onclick="openPhoneApp('decoy_music')"
@@ -3306,7 +3652,6 @@
           `;
         }
       } else if (PHONE_DECOY_APPS[phoneActiveApp]) {
-        // --- APPLICATIONS LEURRES DU SMARTPHONE ---
         const decoy = PHONE_DECOY_APPS[phoneActiveApp];
         bodyHtml = `
           <button class="btn btn-secondary btn-sm" style="margin-bottom:14px; align-self:flex-start;" onclick="openPhoneApp('home')">⬅ Retour accueil</button>
@@ -3332,16 +3677,34 @@
           `}
           <div class="phone-screen ${isHomeVisual ? "phone-home-visual-mode" : ""}">${bodyHtml}</div>
           <!-- Barre de navigation basse du smartphone : bouton Accueil centré uniquement -->
-          		 <div class="phone-navbar">
-      			      <button class="btn btn-secondary btn-sm" onclick="openPhoneApp('home')">⌂ Accueil</button>
-    			    </div>
+          <div class="phone-navbar">
+            <button class="btn btn-secondary btn-sm" onclick="openPhoneApp('home')">⌂ Accueil</button>
+          </div>
         </div>
       `, "phone");
     }
 
     /* ===================================================================
-       10. ANIMATION FINALE RANSOMWARE & DÉBRIEFING PÉDAGOGIQUE
+       10. ANIMATION FINALE RANSOMWARE, FICHE DE SCORE & EXPORT
        =================================================================== */
+
+    // Calcule le score chiffré et le rang de l'équipe pour le débriefing final
+    function computeScoreAndRank() {
+      let score = 1000;                                      // Mission accomplie (8/8 + ransomware)
+      score += Math.floor(state.timeLeft / 6);               // Bonus rapidité (jusqu'à +300 pts)
+      if (!state.phishingFellForIt) score += 200;            // Bonus vigilance phishing
+      if (!state.rdCaughtOnCamera) score += 200;             // Bonus discrétion caméras R&D
+      score -= state.hintsUsed * 50;                         // Déduction par indice utilisé
+      score = Math.max(100, score);
+
+      let rank = "🎓 Apprenti Hacker";
+      if (score >= 1500) rank = "👻 Fantôme Cyber";
+      else if (score >= 1250) rank = "🕵️ Agent d'Élite";
+      else if (score >= 1000) rank = "💻 Infiltré Confirmé";
+
+      return { score, rank };
+    }
+
     function launchRansomwareStage() {
       stopTimer();
       clearRansomTimeouts();
@@ -3405,7 +3768,20 @@
       document.getElementById("game-container").classList.add("hidden");
 
       const elapsedSeconds = TOTAL_TIME_SECONDS - state.timeLeft;
+      const teamLabel = state.teamName.trim() || "Équipe anonyme";
+      const { score, rank } = computeScoreAndRank();
+      const dateStr = new Date().toLocaleString("fr-FR");
 
+      // 1. En-tête fiche de score (Nom de l'équipe, Date, Score & Rang)
+      document.getElementById("debrief-score-banner").innerHTML = `
+        <div>
+          <div class="score-team-name">👥 ${escapeHtml(teamLabel)}</div>
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">Session terminée le ${dateStr}</div>
+        </div>
+        <div class="score-rank-pill">${rank} — ${score} pts</div>
+      `;
+
+      // 2. Statistiques détaillées
       document.getElementById("debrief-stats").innerHTML = `
         <div class="stat-box">
           <div class="stat-value">${formatTime(elapsedSeconds)}</div>
@@ -3425,6 +3801,7 @@
         </div>
       `;
 
+      // 3. Verdict piège Phishing
       const phishContainer = document.getElementById("debrief-phishing");
       if (state.phishingFellForIt) {
         phishContainer.innerHTML = `
@@ -3441,13 +3818,42 @@
       } else {
         phishContainer.innerHTML = `
           <div class="phishing-verdict verdict-ok">
-            <strong>🏆 Bravo : vous avez déjoué le piège du phishing !</strong><br>
+            <strong>🏆 Bravo : vous avez déjoué le piège du phishing ! (+200 pts)</strong><br>
             Vous n'avez pas cédé au faux e-mail de concours <em>« Gagnez un Smartphone Pro X16 »</em> présent sur le PC de Jacques.
             Rester vigilant face aux offres trop belles pour être vraies et aux liens suspects est un réflexe essentiel.
           </div>
         `;
       }
 
+      // 4. Verdict piège Caméras de la salle sécurisée R&D
+      const camContainer = document.getElementById("debrief-cameras");
+      if (!state.rdCaughtOnCamera) {
+        camContainer.innerHTML = `
+          <div class="phishing-verdict verdict-ok">
+            <strong>📹 Bravo : infiltration furtive en salle R&amp;D ! (+200 pts)</strong><br>
+            Vous avez pensé à couper la vidéosurveillance depuis l'icône <em>« Caméras R&amp;D »</em> du PC avant de pénétrer dans la salle sécurisée.
+            Aucune trace vidéo de votre passage !
+          </div>
+        `;
+      } else if (state.rdCamerasDisabled) {
+        camContainer.innerHTML = `
+          <div class="phishing-verdict verdict-trapped">
+            <strong>📹 Attention : filmé avant la coupure des caméras !</strong><br>
+            Vous avez bien désactivé l'application <em>« Caméras R&amp;D »</em> sur le PC, mais seulement <strong>après</strong> être déjà entré
+            dans la salle sécurisée : la vidéosurveillance avait déjà enregistré votre visage.
+          </div>
+        `;
+      } else {
+        camContainer.innerHTML = `
+          <div class="phishing-verdict verdict-trapped">
+            <strong>📹 Piégé par la vidéosurveillance de la salle R&amp;D !</strong><br>
+            Vous êtes entré dans la salle sécurisée R&amp;D sans avoir coupé les deux caméras au plafond depuis l'icône
+            <em>« Caméras R&amp;D »</em> présente sur le bureau Windows du PC. La sécurité d'Imaginium dispose désormais des images de l'intrusion !
+          </div>
+        `;
+      }
+
+      // 5. Grille des 8 failles de sécurité
       document.getElementById("debrief-flaws").innerHTML = SECURITY_FLAWS.map(f => `
         <div class="flaw-card">
           <div class="flaw-title">⚠️ ${f.title}</div>
@@ -3456,6 +3862,56 @@
       `).join("");
 
       document.getElementById("screen-debrief").classList.remove("hidden");
+    }
+
+    // Exporte la fiche de score complète au format texte (.txt) 100 % hors-ligne
+    function exportDebriefTxt() {
+      AudioEngine.playClick();
+      const elapsedSeconds = TOTAL_TIME_SECONDS - state.timeLeft;
+      const teamLabel = state.teamName.trim() || "Équipe anonyme";
+      const { score, rank } = computeScoreAndRank();
+      const dateStr = new Date().toLocaleString("fr-FR");
+
+      const phishLine = state.phishingFellForIt
+        ? "PIÉGÉ (formulaire concours smartphone validé)"
+        : "DÉJOUÉ (+200 pts)";
+
+      const camLine = !state.rdCaughtOnCamera
+        ? "FURTIF — Caméras coupées avant entrée en salle R&D (+200 pts)"
+        : state.rdCamerasDisabled
+          ? "FILMÉ — Caméras coupées après entrée en salle R&D"
+          : "FILMÉ — Caméras jamais désactivées sur le PC";
+
+      const lines = [
+        "================================================================",
+        "   FICHE DE SCORE — ESCAPE GAME CYBER « OPÉRATION AETHER »",
+        "   Société Imaginium — Protection des données & confidentialité",
+        "================================================================",
+        `Équipe            : ${teamLabel}`,
+        `Date              : ${dateStr}`,
+        `Score final       : ${score} pts`,
+        `Rang obtenu       : ${rank}`,
+        "----------------------------------------------------------------",
+        `Temps réalisé     : ${formatTime(elapsedSeconds)} (sur 30:00)`,
+        `Marge restante    : ${formatTime(state.timeLeft)}`,
+        `Éléments volés    : ${state.loot.length} / ${LOOT_CATALOG.length}`,
+        `Indices utilisés  : ${state.hintsUsed}`,
+        `Piège Phishing    : ${phishLine}`,
+        `Caméras salle R&D : ${camLine}`,
+        "----------------------------------------------------------------",
+        "LES 8 FAILLES DE SÉCURITÉ EXPLOITÉES :",
+        ...SECURITY_FLAWS.map(f => `- ${f.title}\n  ${f.fix}`),
+        "================================================================"
+      ];
+
+      const safeFileName = teamLabel.toLowerCase().replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "equipe";
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `bilan_operation_aether_${safeFileName}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("💾 Fiche de score exportée (.txt).", "success", 3000);
     }
 
     /* ===================================================================
@@ -3585,20 +4041,26 @@
       AudioEngine.playError();
       saveGame();
 
+      const teamLabel = state.teamName.trim() || "Équipe anonyme";
       document.getElementById("gameover-summary").textContent =
-        `Bilan avant votre interception : ${state.loot.length} / ${LOOT_CATALOG.length} éléments dérobés — ${state.hintsUsed} indice(s) utilisé(s).`;
+        `Équipe ${teamLabel} — Bilan avant interception : ${state.loot.length} / ${LOOT_CATALOG.length} éléments dérobés — ${state.hintsUsed} indice(s) utilisé(s).`;
       document.getElementById("screen-gameover").classList.remove("hidden");
     }
 
-    function resetGame(askConfirm = true) {
+    function resetGame(askConfirm = true, keepTeamFromInput = false) {
       if (askConfirm && !confirm("Voulez-vous vraiment recommencer la partie depuis zéro ?")) {
         return;
       }
+      const preservedTeam = keepTeamFromInput
+        ? (document.getElementById("team-name-input").value || "").trim()
+        : (state.teamName || "");
+
       stopTimer();
       clearRansomTimeouts();
       localStorage.removeItem(STORAGE_KEY);
       state = createInitialState();
       state.started = true;
+      state.teamName = preservedTeam;
       briefcaseDials = [0, 0, 0, 0];
       safeInputBuffer = "";
       pcActiveApp = "desktop";
@@ -3616,6 +4078,7 @@
       document.getElementById("game-container").classList.remove("hidden");
       document.getElementById("notepad-drawer").classList.remove("open");
 
+      updateRdCameraVisual();
       switchScene("office");
       renderNotepad();
       updateHUD();
@@ -3636,11 +4099,14 @@
       const saved = loadSavedGame();
       if (saved && saved.started && !saved.finished && saved.timeLeft > 0) {
         document.getElementById("btn-resume-save").classList.remove("hidden");
+        if (saved.teamName) {
+          document.getElementById("team-name-input").value = saved.teamName;
+        }
       }
 
       document.getElementById("btn-start-new").addEventListener("click", () => {
         AudioEngine.init();
-        resetGame(false);
+        resetGame(false, true);
       });
 
       document.getElementById("btn-resume-save").addEventListener("click", () => {
@@ -3649,6 +4115,7 @@
         if (restored) state = restored;
         document.getElementById("screen-intro").classList.add("hidden");
         document.getElementById("game-container").classList.remove("hidden");
+        updateRdCameraVisual();
         switchScene(state.currentScene || "office");
         renderNotepad();
         updateHUD();
@@ -3656,18 +4123,39 @@
         showToast("↻ Partie restaurée avec succès.", "info", 3000);
       });
 
-      document.getElementById("btn-retry-gameover").addEventListener("click", () => resetGame(false));
+      document.getElementById("btn-retry-gameover").addEventListener("click", () => resetGame(false, false));
       document.getElementById("btn-goto-debrief").addEventListener("click", openDebriefScreen);
-      document.getElementById("btn-replay-debrief").addEventListener("click", () => resetGame(false));
+      document.getElementById("btn-print-debrief").addEventListener("click", () => window.print());
+      document.getElementById("btn-export-debrief").addEventListener("click", exportDebriefTxt);
+      document.getElementById("btn-replay-debrief").addEventListener("click", () => {
+        // Retour à l'écran d'accueil pour permettre à une nouvelle équipe de saisir son nom
+        stopTimer();
+        clearRansomTimeouts();
+        localStorage.removeItem(STORAGE_KEY);
+        state = createInitialState();
+        document.getElementById("screen-debrief").classList.add("hidden");
+        document.getElementById("btn-resume-save").classList.add("hidden");
+        document.getElementById("team-name-input").value = "";
+        document.getElementById("screen-intro").classList.remove("hidden");
+      });
 
       document.getElementById("btn-inventory").addEventListener("click", () => { AudioEngine.playClick(); openInventoryModal(); });
       document.getElementById("btn-hint").addEventListener("click", () => { AudioEngine.playClick(); openHintModal(); });
-      document.getElementById("btn-reset").addEventListener("click", () => resetGame(true));
+      document.getElementById("btn-fullscreen").addEventListener("click", toggleFullscreen);
+      document.getElementById("btn-reset").addEventListener("click", () => resetGame(true, false));
+
+      document.addEventListener("fullscreenchange", syncFullscreenButton);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
 
       document.getElementById("btn-sound").addEventListener("click", (e) => {
         AudioEngine.enabled = !AudioEngine.enabled;
         e.currentTarget.textContent = AudioEngine.enabled ? "🔊" : "🔇";
         if (AudioEngine.enabled) AudioEngine.playClick();
+      });
+
+      // Fermeture manuelle du rappel d'orientation paysage sur tablette
+      document.getElementById("btn-dismiss-orientation").addEventListener("click", () => {
+        document.getElementById("orientation-banner").classList.add("dismissed");
       });
 
       const drawer = document.getElementById("notepad-drawer");
